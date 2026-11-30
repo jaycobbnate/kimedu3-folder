@@ -65,7 +65,10 @@
   .status strong { display: block; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.45; }
   .status span { display: block; font-size: 16px; }
 
-  .oven { display: block; width: 100%; max-width: 380px; height: auto; margin: 18px 0 4px; }
+  /* 사진 */
+  .hero-photo { display: block; width: 100%; height: 250px; object-fit: cover; object-position: 50% 86%; border-radius: 10px; margin: 18px 0 8px; }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
+  .photo-crumb { object-position: 50% 60%; }
 
   .signature { border-top: 2px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 16px; }
   .signature .kind { grid-column: 1 / -1; font-size: 16px; color: var(--crust); font-weight: 500; }
@@ -156,10 +159,7 @@
     backdrop-filter: blur(6px);
   }
 
-  .oven .mouth-glow { animation: ember 3.2s ease-in-out infinite; }
-  @keyframes ember { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
   @media (prefers-reduced-motion: reduce) {
-    .oven .mouth-glow { animation: none; }
     html { scroll-behavior: auto; }
   }
 
@@ -181,8 +181,10 @@
     .hero { padding: 56px 0 12px; }
     .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 64px; align-items: center; }
     .hero .text { grid-column: 1; grid-row: 1; }
-    .hero .oven { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin: 0; }
+    .hero .hero-photo { grid-column: 2; grid-row: 1 / span 3; height: auto; aspect-ratio: 1 / 1; object-position: 50% 90%; margin: 0; }
+    .hero .wrap { grid-template-rows: auto auto 1fr; }
     .hero .signature { grid-row: 2; align-self: start; }
+    .hero .pick { grid-row: 3; align-self: start; }
     .hero h1 { font-size: 72px; }
     .hero .where { font-size: 20px; }
     .status { margin-top: 28px; }
@@ -240,46 +242,8 @@
         </div>
       </div>
 
-      <svg class="oven" viewBox="0 0 360 250" role="img" aria-label="불빛이 새어 나오는 오븐 앞에 놓인 통밀 깜빠뉴">
-        <defs>
-          <radialGradient id="ovenLight" cx="50%" cy="92%" r="78%">
-            <stop offset="0" stop-color="#F7C27E"/>
-            <stop offset="0.32" stop-color="#E8862E"/>
-            <stop offset="0.7" stop-color="#8A4B22"/>
-            <stop offset="1" stop-color="#2B1D14"/>
-          </radialGradient>
-          <linearGradient id="loafCrust" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#B9773C"/>
-            <stop offset="0.55" stop-color="#8A4B22"/>
-            <stop offset="1" stop-color="#5E3016"/>
-          </linearGradient>
-        </defs>
-        <!-- 오븐 몸체 -->
-        <path d="M24 236 V128 Q24 18 180 18 Q336 18 336 128 V236 Z" fill="#8A4B22"/>
-        <g stroke="#6B3818" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8">
-          <path d="M40 100 H76 M96 60 H140 M220 60 H264 M284 100 H320"/>
-          <path d="M30 150 H62 M298 150 H330 M36 200 H66 M294 200 H326"/>
-          <path d="M150 38 H210"/>
-        </g>
-        <!-- 오븐 입구와 불빛 -->
-        <path d="M78 236 V150 Q78 70 180 70 Q282 70 282 150 V236 Z" fill="#2B1D14"/>
-        <path class="mouth-glow" d="M84 236 V152 Q84 78 180 78 Q276 78 276 152 V236 Z" fill="url(#ovenLight)"/>
-        <!-- 바닥 -->
-        <rect x="0" y="234" width="360" height="16" rx="3" fill="#2B1D14"/>
-        <ellipse cx="180" cy="236" rx="120" ry="7" fill="#E8862E" opacity="0.45"/>
-        <!-- 통밀 깜빠뉴 -->
-        <ellipse cx="180" cy="230" rx="84" ry="7" fill="#2B1D14" opacity="0.5"/>
-        <path d="M100 214 C98 170 140 146 180 146 C220 146 262 170 260 214 C258 228 232 232 180 232 C128 232 102 228 100 214 Z" fill="url(#loafCrust)"/>
-        <g fill="none" stroke="#EED3A8" stroke-width="5" stroke-linecap="round">
-          <path d="M132 186 Q172 164 222 172"/>
-          <path d="M126 206 Q176 188 236 198"/>
-        </g>
-        <g fill="#FBF8F3" opacity="0.7">
-          <circle cx="150" cy="166" r="2"/><circle cx="196" cy="158" r="1.6"/><circle cx="214" cy="182" r="1.8"/>
-          <circle cx="168" cy="194" r="1.5"/><circle cx="238" cy="186" r="1.4"/><circle cx="122" cy="198" r="1.6"/>
-          <circle cx="184" cy="214" r="1.5"/><circle cx="142" cy="218" r="1.3"/>
-        </g>
-      </svg>
+      <img class="hero-photo" src="images/bread.jpg" width="4000" height="6000"
+           alt="나무 도마에 놓인 둥근 빵. 겉면에 밀가루가 묻어 있고 이삭 모양 칼집이 나 있으며, 뒤에 빵 한 덩이가 더 있다.">
 
       <div class="signature" style="grid-column: 1;">
         <p class="kind">대표 빵</p>
@@ -302,6 +266,8 @@
   <div class="wrap pair">
     <section id="menu" aria-labelledby="menu-title">
       <div class="section-head"><h2 id="menu-title">메뉴와 가격</h2></div>
+      <img class="photo photo-crumb" src="images/crumb.jpg" width="2716" height="3621" loading="lazy"
+           alt="나무 도마 위에 썰어 놓은 빵. 단면의 하얀 속살에 크고 작은 구멍이 나 있다.">
       <ul class="menu">
         <li class="is-signature">
           <div class="row"><span class="name">통밀 깜빠뉴</span><span class="leader" aria-hidden="true"></span><span class="cost">7,500원</span></div>
@@ -314,24 +280,9 @@
     </section>
 
     <section id="story" aria-labelledby="story-title">
-      <div class="section-head">
-        <svg width="26" height="56" viewBox="0 0 40 90" aria-hidden="true">
-          <path d="M20 88 V24" stroke="#8A4B22" stroke-width="2.5" stroke-linecap="round"/>
-          <g fill="#8A4B22">
-            <ellipse cx="20" cy="14" rx="4.5" ry="9"/>
-            <ellipse cx="13" cy="28" rx="4.5" ry="9" transform="rotate(-28 13 28)"/>
-            <ellipse cx="27" cy="28" rx="4.5" ry="9" transform="rotate(28 27 28)"/>
-            <ellipse cx="13" cy="44" rx="4.5" ry="9" transform="rotate(-28 13 44)"/>
-            <ellipse cx="27" cy="44" rx="4.5" ry="9" transform="rotate(28 27 44)"/>
-            <ellipse cx="13" cy="60" rx="4.5" ry="9" transform="rotate(-28 13 60)"/>
-            <ellipse cx="27" cy="60" rx="4.5" ry="9" transform="rotate(28 27 60)"/>
-          </g>
-          <g stroke="#E8862E" stroke-width="1.5" stroke-linecap="round">
-            <path d="M20 5 V-6 M9 21 L2 8 M31 21 L38 8 M8 37 L0 26 M32 37 L40 26"/>
-          </g>
-        </svg>
-        <h2 id="story-title">우리 이야기</h2>
-      </div>
+      <div class="section-head"><h2 id="story-title">우리 이야기</h2></div>
+      <img class="photo photo-oven" src="images/oven.jpg" width="4614" height="3076" loading="lazy"
+           alt="업소용 층층 오븐. 아래 칸에서 긴 손잡이가 달린 판에 갓 구운 둥근 빵들이 놓여 있다.">
       <ol class="story">
         <li><span class="when">전날 저녁</span>반죽을 합니다.</li>
         <li><span class="when">12시간</span>천천히 숙성합니다.</li>
