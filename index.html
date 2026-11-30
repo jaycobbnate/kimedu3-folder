@@ -73,6 +73,12 @@
   .signature .price { font-family: var(--serif); font-size: 30px; font-weight: 700; white-space: nowrap; }
   .signature .half { grid-column: 1 / -1; font-size: 16px; }
 
+  /* 추천 버튼 */
+  .pick { margin-top: 16px; }
+  .pick button { width: 100%; cursor: pointer; }
+  .pick-result { margin-top: 10px; font-family: var(--serif); font-size: 20px; font-weight: 700; }
+  .pick-result:empty { margin-top: 0; }
+
   /* 이어지는 부분 */
   .pair > section { padding-top: 48px; }
   .intro-block { padding-top: 40px; }
@@ -281,6 +287,11 @@
         <p class="price">7,500원</p>
         <p class="half">반 덩이도 팔아요. 4,000원</p>
       </div>
+
+      <div class="pick" style="grid-column: 1;">
+        <button type="button" class="btn btn-way" id="pick-btn">오늘 뭐 먹지?</button>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -430,6 +441,28 @@
 
   showStatus(new Date());
   setInterval(function () { showStatus(new Date()); }, 60000);
+</script>
+<script>
+  // 오늘 뭐 먹지? 직전에 나온 빵은 빼고 고른다.
+  var BREADS = [
+    ['통밀 깜빠뉴', '7,500원'],
+    ['호밀 무화과 빵', '6,500원'],
+    ['우유 식빵', '6,000원'],
+    ['올리브 치아바타', '4,500원']
+  ];
+  var lastPick = -1;
+
+  document.getElementById('pick-btn').addEventListener('click', function () {
+    var next;
+    if (lastPick < 0) {
+      next = Math.floor(Math.random() * BREADS.length);
+    } else {
+      next = Math.floor(Math.random() * (BREADS.length - 1));
+      if (next >= lastPick) next += 1;
+    }
+    lastPick = next;
+    document.getElementById('pick-result').textContent = BREADS[next][0] + ', ' + BREADS[next][1];
+  });
 </script>
 </body>
 </html>
