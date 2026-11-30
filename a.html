@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀과 온기 · 동네 빵집</title>
+<meta name="description" content="매일 새벽 구워내는 동네 빵집, 밀과 온기를 소개합니다.">
+<style>
+  :root{
+    --cream:#fbf5ea; --paper:#fffaf1; --crust:#b8692f; --crust-d:#8a4a1c;
+    --ink:#3a2a1e; --muted:#7d6a58; --line:#ead9bf; --wheat:#e9c98a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Serif KR","Malgun Gothic","Apple SD Gothic Neo",serif;
+    background:var(--cream); color:var(--ink); line-height:1.75;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(251,245,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-decoration:none}
+  .logo span{color:var(--crust)}
+  nav a{margin-left:22px;text-decoration:none;font-size:.95rem;color:var(--muted)}
+  nav a:hover{color:var(--crust)}
+
+  /* hero */
+  .hero{
+    text-align:center;padding:110px 0 90px;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(233,201,138,.35),transparent 45%),
+      radial-gradient(circle at 85% 80%,rgba(184,105,47,.18),transparent 45%),
+      var(--cream);
+  }
+  .hero .badge{display:inline-block;border:1px solid var(--crust);color:var(--crust);padding:4px 16px;border-radius:999px;font-size:.85rem;margin-bottom:26px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.3;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--crust)}
+  .hero p{margin:22px auto 34px;max-width:520px;color:var(--muted);font-size:1.05rem}
+  .btn{display:inline-block;padding:13px 30px;border-radius:999px;background:var(--crust);color:#fff;text-decoration:none;font-weight:600;transition:.2s}
+  .btn:hover{background:var(--crust-d);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--crust);border:1px solid var(--crust);margin-left:10px}
+  .btn.ghost:hover{background:var(--crust);color:#fff}
+
+  section{padding:84px 0}
+  h2{font-size:1.8rem;text-align:center;margin-bottom:10px}
+  .sub{text-align:center;color:var(--muted);margin-bottom:48px}
+  .divider{width:44px;height:3px;background:var(--wheat);margin:0 auto 16px;border-radius:2px}
+
+  /* story */
+  .story{background:var(--paper);border-block:1px solid var(--line)}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .story-art{aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,var(--wheat),#d99a55);display:grid;place-items:center;font-size:7rem;box-shadow:0 18px 40px rgba(138,74,28,.18)}
+  .story p+p{margin-top:14px}
+  .story h2{text-align:left}
+  .story .divider{margin-left:0}
+
+  /* menu */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(138,74,28,.12)}
+  .card .ico{font-size:2.8rem}
+  .card h3{margin:10px 0 4px;font-size:1.1rem}
+  .card .desc{font-size:.9rem;color:var(--muted);min-height:3.2em}
+  .card .price{margin-top:12px;color:var(--crust);font-weight:700}
+
+  /* values */
+  .values{background:var(--ink);color:#f3e6d0}
+  .values h2{color:#fff}
+  .values .sub{color:#c9b79e}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;text-align:center}
+  .vgrid b{display:block;font-size:2rem;color:var(--wheat)}
+  .vgrid p{font-size:.92rem;color:#c9b79e}
+
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px}
+  .box h3{margin-bottom:14px;color:var(--crust-d)}
+  .box dl{display:grid;grid-template-columns:90px 1fr;row-gap:8px}
+  .box dt{color:var(--muted)}
+  .note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+
+  @media(max-width:720px){
+    nav a{margin-left:14px;font-size:.88rem}
+    .story-grid,.visit-grid{grid-template-columns:1fr}
+    .hero{padding:80px 0 64px}
+    .btn.ghost{margin:10px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">🌾 밀과<span>온기</span></a>
+    <nav>
+      <a href="#story">이야기</a>
+      <a href="#menu">대표 빵</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">since 2016 · 동네 빵집</span>
+      <h1>오늘 아침,<br><em>갓 구운 온기</em>를 전합니다</h1>
+      <p>매일 새벽 4시, 반죽을 시작합니다. 이웃의 아침 식탁에 올라갈 빵이니까, 정직한 재료로 천천히 굽습니다.</p>
+      <a class="btn" href="#menu">대표 빵 보기</a>
+      <a class="btn ghost" href="#visit">오시는 길</a>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-art" aria-hidden="true">🥖</div>
+      <div>
+        <div class="divider"></div>
+        <h2>천천히, 정직하게</h2>
+        <p>밀과 온기는 작은 오븐 하나로 시작했습니다. 국내산 밀가루와 천연 발효종, 그리고 시간. 첨가물 대신 기다림으로 맛을 냅니다.</p>
+        <p>단골 어르신의 "여기 빵은 속이 편해"라는 한마디가 저희가 계속 굽는 이유입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="divider"></div>
+      <h2>대표 빵</h2>
+      <p class="sub">매일 아침 가장 먼저 나가는 친구들이에요</p>
+      <div class="cards">
+        <article class="card"><div class="ico">🍞</div><h3>우리밀 식빵</h3><p class="desc">결이 부드럽고 담백해 토스트로도 좋아요.</p><div class="price">5,500원</div></article>
+        <article class="card"><div class="ico">🥐</div><h3>버터 크루아상</h3><p class="desc">겹겹이 바삭하고 고소한 발효버터 풍미.</p><div class="price">3,800원</div></article>
+        <article class="card"><div class="ico">🥖</div><h3>통밀 바게트</h3><p class="desc">겉은 단단, 속은 쫄깃. 스프와 찰떡.</p><div class="price">4,200원</div></article>
+        <article class="card"><div class="ico">🥯</div><h3>단팥 소보로</h3><p class="desc">직접 쑨 팥소가 가득한 동네 인기 1위.</p><div class="price">2,800원</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="wrap">
+      <h2>우리가 지키는 약속</h2>
+      <p class="sub">작은 가게라서 더 꼼꼼하게</p>
+      <div class="vgrid">
+        <div><b>매일 새벽 4시</b><p>그날 만든 빵은 그날 다 팔아요.</p></div>
+        <div><b>국내산 밀</b><p>믿을 수 있는 재료만 사용합니다.</p></div>
+        <div><b>무첨가</b><p>보존제·개량제 없이 구워요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="divider"></div>
+      <h2>오시는 길</h2>
+      <p class="sub">동네 골목 끝, 고소한 냄새를 따라오세요</p>
+      <div class="visit-grid">
+        <div class="box">
+          <h3>📍 매장 정보</h3>
+          <dl>
+            <dt>주소</dt><dd>○○시 ○○동 123-4 (예시)</dd>
+            <dt>전화</dt><dd>000-0000-0000</dd>
+            <dt>주차</dt><dd>가게 앞 2대 가능</dd>
+          </dl>
+        </div>
+        <div class="box">
+          <h3>🕖 영업시간</h3>
+          <dl>
+            <dt>평일</dt><dd>07:00 – 20:00</dd>
+            <dt>토요일</dt><dd>07:00 – 18:00</dd>
+            <dt>일요일</dt><dd>휴무</dd>
+          </dl>
+          <p class="note">빵이 소진되면 일찍 문을 닫아요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 밀과 온기 · 오늘도 맛있는 하루 되세요 🌾</div>
+</footer>
+
+</body>
+</html>
