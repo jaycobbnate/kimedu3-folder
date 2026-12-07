@@ -66,7 +66,7 @@
   .status span { display: block; font-size: 16px; }
 
   /* 사진 */
-  .hero-photo { display: block; width: 100%; height: 250px; object-fit: cover; object-position: 50% 86%; border-radius: 10px; margin: 18px 0 8px; }
+  .hero-photo { display: block; width: 100%; max-width: 380px; height: 250px; object-fit: cover; object-position: 50% 50%; border-radius: 10px; margin: 18px auto 8px; }
   .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
   .photo-crumb { object-position: 50% 60%; }
 
@@ -181,7 +181,7 @@
     .hero { padding: 56px 0 12px; }
     .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 64px; align-items: center; }
     .hero .text { grid-column: 1; grid-row: 1; }
-    .hero .hero-photo { grid-column: 2; grid-row: 1 / span 3; height: auto; aspect-ratio: 1 / 1; object-position: 50% 90%; margin: 0; }
+    .hero .hero-photo { grid-column: 2; grid-row: 1 / span 3; height: auto; aspect-ratio: 1 / 1; object-position: 50% 50%; max-width: none; margin: 0; }
     .hero .wrap { grid-template-rows: auto auto 1fr; }
     .hero .signature { grid-row: 2; align-self: start; }
     .hero .pick { grid-row: 3; align-self: start; }
@@ -242,8 +242,8 @@
         </div>
       </div>
 
-      <img class="hero-photo" src="images/bread.jpg" width="4000" height="6000"
-           alt="나무 도마에 놓인 둥근 빵. 겉면에 밀가루가 묻어 있고 이삭 모양 칼집이 나 있으며, 뒤에 빵 한 덩이가 더 있다.">
+      <img class="hero-photo" src="images/basket.jpg" width="2000" height="1470"
+           alt="나무껍질을 엮어 만든 바구니에 담긴 통곡물 빵 두 덩이. 빵 겉면에 밀가루가 살짝 묻어 있고 글자가 인쇄된 종이가 받쳐져 있다.">
 
       <div class="signature" style="grid-column: 1;">
         <p class="kind">대표 빵</p>
